@@ -1,12 +1,22 @@
 <?php
 ob_start();
+$flash = $_SESSION['flash'] ?? null;
+unset($_SESSION['flash']);
 ?>
+
 
 <div style="min-height: 95vh; 
     background: #f8f9fa;
     margin: -1rem;
     border-radius: 1rem; 
     padding: 2rem;">
+
+<?php if (!empty($flash)): ?>
+<div class="alert alert-<?= htmlspecialchars($flash['context']) ?> alert-dismissible fade show" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i><?= htmlspecialchars($flash['message']) ?>
+</div>
+<?php endif; ?>
+
 
 <div class="text-center" style="margin-top: 10vh;">
     <h1 style="font-size: 5rem; font-weight: bold;">Keycap Store</h1>

@@ -46,21 +46,22 @@
 </li>
           </ul>
           <hr>                  
+          <?php $me = $_SESSION['staff'] ?? null; ?>
           <div class="dropdown">
-            <a href="#" class="text-decoration-none text-white dropdown-toggle d-inline-block align-middle" data-bs-toggle="dropdown">                       
- 
+            <a href="#" class="text-decoration-none text-white dropdown-toggle d-inline-block align-middle" data-bs-toggle="dropdown">
+
               <div class="rounded-circle bg-secondary text-center d-inline-block align-middle" style="width: 50px; height: 50px; line-height: 50px;">
                 <i class="bi bi-person-fill text-white fs-4"></i>
               </div>
-                           
+
               <div class="d-inline-block align-middle ms-2 text-start">
-                <h6 class="mb-0 text-nowrap">User</h6>
-                <small class="text-white-50 text-nowrap d-block">user@email.com</small>
+                <h6 class="mb-0 text-nowrap"><?= htmlspecialchars($me['name'] ?? 'Guest') ?></h6>
+                <small class="text-white-50 text-nowrap d-block"><?= htmlspecialchars($me['email'] ?? '-') ?></small>
               </div>
-                         
+
             </a>
             <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item" href="">Logout</a></li>
+              <li><a class="dropdown-item" href="<?= BASE_URL ?>authcontroller/logout">Logout</a></li>
             </ul>
           </div>
  

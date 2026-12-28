@@ -8,6 +8,7 @@ class ProductController extends Controller {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
+        $this->requireLogin();
     }
 
     // Set a one-shot flash message for the next page load
@@ -31,6 +32,7 @@ class ProductController extends Controller {
     }
     
     public function save() {
+        $this->requireRole(['Admin']);
         $data = $_POST;
         $this->model->create($data);
         $this->flash('Product created successfully.', 'success');
@@ -38,6 +40,7 @@ class ProductController extends Controller {
     }
 
     public function edit($id) {
+    $this->requireRole(['Admin']);
     $aproduct = $this->model->readById($id);
  
     if (!$aproduct) {
@@ -51,6 +54,7 @@ class ProductController extends Controller {
     }
 
     public function update() {
+    $this->requireRole(['Admin']);
     $data = $_POST;
     $this->model->update($data);
     $this->flash('Product updated successfully.', 'success');
@@ -59,6 +63,7 @@ class ProductController extends Controller {
     }
 
     public function delete($id) {
+    $this->requireRole(['Admin']);
     $aproduct = $this->model->readById($id);
     if (!$aproduct) {
         exit;

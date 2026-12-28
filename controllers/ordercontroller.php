@@ -14,6 +14,7 @@ class OrderController extends Controller {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
+        $this->requireLogin();
     }
 
     private function flash($message, $context = 'success') {
