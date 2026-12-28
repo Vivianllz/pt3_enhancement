@@ -1,0 +1,4 @@
+/* Shift ONLY the first code line upward to align with line numbers */
+.syntaxhighlighter td.code .line:first-child {
+  margin-top: -12px !important;
+}

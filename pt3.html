@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<!-- saved from url=(0040)http://lrgs.ftsm.ukm.my/project/pt3.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  
+  <title>TTTM2113 - PT3</title>
+  <meta name="generator" content="Bootply">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <link rel="icon" type="image/ico" href="http://lrgs.ftsm.ukm.my/project/favicon.ico">
+  <link href="./pt3_files/bootstrap.min.css" rel="stylesheet">
+  <!--[if lt IE 9]>
+    <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+  <link href="./pt3_files/styles.css" rel="stylesheet">
+  <link type="text/css" rel="stylesheet" href="./pt3_files/shFix.css">
+  <script type="text/javascript" src="./pt3_files/shCore.js.download"></script>
+  <script type="text/javascript" src="./pt3_files/shBrushXml.js.download"></script>
+  <script type="text/javascript" src="./pt3_files/shBrushPhp.js.download"></script>
+  <script type="text/javascript" src="./pt3_files/shBrushSql.js.download"></script>
+  <link type="text/css" rel="stylesheet" href="./pt3_files/shCoreDefault.css">
+  <script type="text/javascript">SyntaxHighlighter.all();</script>
+
+<style>
+.carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.carousel-slide {
+    display: none;
+}
+
+.carousel-slide.active {
+    display: block;
+}
+
+.carousel-slide img {
+    width: 70%;
+    margin: 0 auto;
+    display: block;
+}
+
+.carousel-prev,
+.carousel-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.carousel-prev {
+    left: 10px;
+}
+
+.carousel-next {
+    right: 10px;
+}
+
+/* Small helper for screenshots */
+.tutorial-img {
+    border: 1px solid black;
+    padding: 2px;
+    max-width: 100%;
+}
+</style>
+
+</head>
+<body>
+    <nav class="navbar navbar-default navbar-fixed-top" role="banner">
+      <div class="container">
+        <div class="navbar-header">
+          <a href="http://lrgs.ftsm.ukm.my/project/pt3.html#" class="navbar-brand">TTTM2113 - Web Development</a>
+        </div>
+      </div>
+    </nav>
+
+    <div id="masthead">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-10">
+            <h1>Project Tutorial 3 (<kbd>PT3</kbd>)
+              <p class="lead" style="margin-top: 4px;">Enhancing the UI with Bootstrap Javascript: Validation, Modals &amp; Toasts</p>
+              </h1><h5><em>by Assc Prof Dr Mohammad Faidzul Nasrudin</em></h5>
+            
+          </div>
+          <div class="col-md-2">
+            <div class="row">
+              <div class="col-sm-12" align="right"><br><br>
+                <img src="./pt3_files/ukm.png" class="img-responsive">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!--/container-->
+    </div><!--/masthead-->
+
+
+    <!--main-->
+    <div class="container">
+     <div class="row">
+      <!--left-->
+      <div class="col-md-3" id="leftCol">
+        <ul class="nav nav-stacked" id="sidebar">
+          <li><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#overview">1. Overview of Project Tutorial 3</a></li>
+          <li><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#prereq">2. Prerequisites and Starting Folders and Files</a></li>
+          <li><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#pt2-files">3. Adding Bootstrap Form Validation to Products</a></li>
+          <li><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#val2">4. Adding Bootstrap Form Validation to the Rest of Other Forms (Customers, Staffs, Orders, Order Details)</a></li>
+          <li><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#modal">5. Adding Modal to View Product Image</a></li>
+          <li><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#toasts">6. Adding Bootstrap Toasts</a></li>
+          <li><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#toast2">7. Adding Bootstrap Toasts to the Rest of Other Forms (Customers, Staffs, Orders, Order Details)</a></li>
+          <li><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#checklist">8. Checklist of To Do Tasks</a></li>
+        <li></li>
+        </ul>
+      </div><!--/left-->
+
+      <!--right-->
+      <div class="col-md-9">
+        <h2 id="overview">1. Overview of Project Tutorial 3</h2>
+        <p>
+        In <kbd>PT2</kbd> you built a working PHP MVC backend with full CRUD for five entities: products, customers, staffs, orders, and order details. The backend works, but the user interface is still the "plain" PT1 markup plus whatever wiring you added in PT2.
+        </p>
+        <p>
+        <kbd>PT3</kbd> is about polishing that interface using <kbd>Bootstrap 5.3</kbd> client-side features. Specifically, you will add three things:
+        </p>
+        <ul>
+          <li><strong>Form validation</strong> — the native Bootstrap 5 validation classes (<code>needs-validation</code>, <code>was-validated</code>, <code>invalid-feedback</code>) so that invalid forms are rejected in the browser before they ever reach PHP.</li>
+          <li><strong>Modal image viewer</strong> — a Bootstrap modal that displays the product image when the user clicks the image button in the products table.</li>
+          <li><strong>Toasts</strong> — Bootstrap toast notifications that confirm a create, update, or delete action succeeded.</li>
+        </ul>
+        <p>
+        These three features are <em>not</em> backend features. They are presentation and UX features. They do not change the database, and they do not change the model or controller logic in any meaningful way. They change the view, plus a small amount of supporting JavaScript. This is why the exercise is a good follow-up to PT2: you already have working CRUD, and now you make it feel like a real application.
+        </p>
+        <p>
+        <strong>Important:</strong> In this tutorial, the three features are demonstrated <em>only for the Products entity</em>. After you finish the Products walkthrough, you are expected to apply the same three features to <kbd>Customers</kbd>, <kbd>Staffs</kbd>, <kbd>Orders</kbd>, and <kbd>Order Details</kbd> on your own, following the pattern you learned.
+        </p>
+        <p>
+        Although this exercise uses the bicycle-shop product data from PT1 and PT2, you are free to adapt the examples to your own product type. The mechanics of validation, modals, and toasts are identical regardless of what the product is.
+        </p>
+
+        <hr>
+
+        <h2 id="prereq">2. Prerequisites and Starting Folders and Files</h2>
+        <p>
+        This tutorial assumes you have a <kbd>fully working PT2</kbd> project. Before starting PT3, lets do the followings:
+        </p>
+        <ol>
+          <li>Create a folder, <kbd>pt3</kbd>, for the new project in your local server's web root (e.g., <kbd>www</kbd> for Laragon or <kbd>htdocs</kbd> for XAMPP).</li>
+          <li>Copy all folders and files from your PT2 project into the new <kbd>pt3</kbd> folder.</li>
+          <li>Start your local web server and database server.</li>
+          <li>Start your VSCode and open the <kbd>pt3</kbd> folder.</li>
+        </ol>
+        
+        <div class="panel panel-primary">
+          <div class="panel-heading">Facts</div>
+          <div class="panel-body">
+            The Bootstrap bundle JS must be present because the modal and toast components are JavaScript components. The modal's open/close behaviour, the toast's auto-hide behaviour, and the form validation's <code>was-validated</code> class all come from Bootstrap's JavaScript bundle. Open your <kbd>views/footer.php</kbd> and ensure you have the Bootstrap bundle JS <kbd>bootstrap.bundle.min.js</kbd> is included.<br>
+          </div>
+        </div>
+
+        <hr>
+
+        <h2 id="pt2-files">3. Adding Bootstrap Form Validation to Products</h2>
+        <p><strong>Goal:</strong> When adding or editing a product, the form should validate the input fields and display appropriate error messages if any required fields are missing or incorrectly filled.</p>
+        <p>
+        Below are the three Products-related files as they appear at the end of PT2. Read them carefully; the PT3 changes build on these exact files.
+        </p>
+
+        <h4>3.1 Modify <kbd>views/footer.php</kbd></h4>
+        <p>
+        In order to add form validation, we need to include the Bootstrap bundle JS in the footer. This ensures that the modal, toast, and form validation components work correctly.
+        But, you already included the Bootstrap bundle JS in your PT2 footer.php, so no additional Bootstrap JS are needed.
+        However, you still need to add the form validation script to your footer. This script will enable client-side validation for your product forms.
+        </p>
+        <p>Open the Bootstrap's Form validation recommended JavaScript snippet from the official documentation <a href="https://getbootstrap.com/docs/5.3/forms/validation/#custom-styles" target="_blank">here</a>.</p>
+        <p>
+          <img src="./pt3_files/bootstrap-validation.png" class="img-responsive" style="border: 1px solid black; padding: 2px;">
+        </p>
+        <p>
+        Copy the script from the Bootstrap documentation. Paste it to your <kbd>views/footer.php</kbd> just before the closing <code>&lt;/body&gt;</code> tag:
+        </p>
+
+<div><div id="highlighter_822451" class="syntaxhighlighter  php"><div class="toolbar"><span><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1 highlighted">8</div><div class="line number9 index8 alt2 highlighted">9</div><div class="line number10 index9 alt1 highlighted">10</div><div class="line number11 index10 alt2 highlighted">11</div><div class="line number12 index11 alt1 highlighted">12</div><div class="line number13 index12 alt2 highlighted">13</div><div class="line number14 index13 alt1 highlighted">14</div><div class="line number15 index14 alt2 highlighted">15</div><div class="line number16 index15 alt1 highlighted">16</div><div class="line number17 index16 alt2 highlighted">17</div><div class="line number18 index17 alt1 highlighted">18</div><div class="line number19 index18 alt2 highlighted">19</div><div class="line number20 index19 alt1 highlighted">20</div><div class="line number21 index20 alt2 highlighted">21</div><div class="line number22 index21 alt1 highlighted">22</div><div class="line number23 index22 alt2 highlighted">23</div><div class="line number24 index23 alt1 highlighted">24</div><div class="line number25 index24 alt2 highlighted">25</div><div class="line number26 index25 alt1 highlighted">26</div><div class="line number27 index26 alt2 highlighted">27</div><div class="line number28 index27 alt1 highlighted">28</div><div class="line number29 index28 alt2 highlighted">29</div><div class="line number30 index29 alt1 highlighted">30</div><div class="line number31 index30 alt2">31</div><div class="line number32 index31 alt1">32</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number2 index1 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number3 index2 alt2">&nbsp;</div><div class="line number4 index3 alt1"><code class="php plain">&lt;/body&gt;</code></div><div class="line number5 index4 alt2"><code class="php plain">&lt;/html&gt;</code></div><div class="line number6 index5 alt1">&nbsp;</div><div class="line number7 index6 alt2"><code class="php plain">&lt;!-- JavaScript </code><code class="php keyword">for</code> <code class="php plain">Bootstrap Validation --&gt;</code></div><div class="line number8 index7 alt1 highlighted"><code class="php plain">&lt;script&gt;</code></div><div class="line number9 index8 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">(</code><code class="php keyword">function</code> <code class="php plain">() {</code></div><div class="line number10 index9 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php string">'use strict'</code><code class="php plain">;</code></div><div class="line number11 index10 alt2 highlighted">&nbsp;</div><div class="line number12 index11 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php comments">// Get all forms with Bootstrap validation</code></div><div class="line number13 index12 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">const</code> <code class="php plain">forms = document.querySelectorAll(</code><code class="php string">'.needs-validation'</code><code class="php plain">);</code></div><div class="line number14 index13 alt1 highlighted">&nbsp;</div><div class="line number15 index14 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php comments">// Apply validation to each form</code></div><div class="line number16 index15 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">Array.from(forms).forEach(</code><code class="php keyword">function</code> <code class="php plain">(form) {</code></div><div class="line number17 index16 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">form.addEventListener(</code><code class="php string">'submit'</code><code class="php plain">, </code><code class="php keyword">function</code> <code class="php plain">(event) {</code></div><div class="line number18 index17 alt1 highlighted">&nbsp;</div><div class="line number19 index18 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">if</code> <code class="php plain">(!form.checkValidity()) {</code></div><div class="line number20 index19 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">event.preventDefault();</code></div><div class="line number21 index20 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">event.stopPropagation();</code></div><div class="line number22 index21 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}</code></div><div class="line number23 index22 alt2 highlighted">&nbsp;</div><div class="line number24 index23 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">form.classList.add(</code><code class="php string">'was-validated'</code><code class="php plain">);</code></div><div class="line number25 index24 alt2 highlighted">&nbsp;</div><div class="line number26 index25 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}, false);</code></div><div class="line number27 index26 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">});</code></div><div class="line number28 index27 alt1 highlighted">&nbsp;</div><div class="line number29 index28 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">})();</code></div><div class="line number30 index29 alt1 highlighted"><code class="php plain">&lt;/script&gt;</code></div><div class="line number31 index30 alt2">&nbsp;</div><div class="line number32 index31 alt1"><code class="php plain">&lt;script src=</code><code class="php string">"<a href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js">https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js</a>"</code><code class="php plain">&gt;&lt;/script&gt;</code></div></div></td></tr></tbody></table></div></div>
+
+<p><strong>Explanation:</strong></p>
+
+<ul>
+<li><code>'use strict';</code> is used in the JavaScript snippet to enforce stricter parsing and error handling in the code.</li>
+<li><code>Array.from(forms).forEach</code> is used to iterate over all forms with the <code>needs-validation</code> class and apply the validation logic to each one.</li>
+<li><code>addEventListener</code> is used to attach a <code>submit</code> event handler to each form, which checks the form's validity and prevents submission if the form is invalid.</li>
+<li><code>checkValidity()</code> is used to check if the form is valid according to the HTML5 validation rules.</li>
+<li><code>event.preventDefault()</code> and <code>event.stopPropagation()</code> are used to prevent the form from submitting and to stop the event from bubbling up if the form is invalid.</li>
+<li><code>form.classList.add('was-validated')</code> is used to add the Bootstrap validation styles to the form after it has been checked for validity.</li>
+<li>The JavaScript snippet at the bottom of the page ensures that the Bootstrap validation is applied when the form is submitted.</li>
+</ul>
+
+        <h4>3.2 Adding Invalid Feedback in Products Form</h4>
+        <p>
+        Open your <kbd>views/products.php</kbd> file.
+        </p>
+        <p>
+        Add the <code>invalid-feedback</code> divs for the Product ID and Brand fields to display validation messages when the fields are invalid.
+        </p>
+
+<div><div id="highlighter_7740" class="syntaxhighlighter  php"><div class="toolbar"><span><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1 highlighted">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2 highlighted">7</div><div class="line number8 index7 alt1 highlighted">8</div><div class="line number9 index8 alt2 highlighted">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2">19</div><div class="line number20 index19 alt1">20</div><div class="line number21 index20 alt2">21</div><div class="line number22 index21 alt1">22</div><div class="line number23 index22 alt2">23</div><div class="line number24 index23 alt1">24</div><div class="line number25 index24 alt2">25</div><div class="line number26 index25 alt1">26</div><div class="line number27 index26 alt2">27</div><div class="line number28 index27 alt1">28</div><div class="line number29 index28 alt2">29</div><div class="line number30 index29 alt1">30</div><div class="line number31 index30 alt2 highlighted">31</div><div class="line number32 index31 alt1 highlighted">32</div><div class="line number33 index32 alt2 highlighted">33</div><div class="line number34 index33 alt1">34</div><div class="line number35 index34 alt2">35</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="php plain">...</code></div><div class="line number2 index1 alt1 highlighted"><code class="php plain">&lt;form action=</code><code class="php string">"&lt;?= BASE_URL ?&gt;productcontroller/&lt;?= isset($aproduct) ? 'update' : 'save' ?&gt;"</code> <code class="php plain">method=</code><code class="php string">"post"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"needs-validation"</code> <code class="php plain">novalidate&gt;</code></div><div class="line number3 index2 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"row g-3"</code><code class="php plain">&gt;</code></div><div class="line number4 index3 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"col-md-3"</code><code class="php plain">&gt;</code></div><div class="line number5 index4 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;label </code><code class="php keyword">for</code><code class="php plain">=</code><code class="php string">"pid"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"form-label"</code><code class="php plain">&gt;Product ID &lt;span </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"text-danger"</code> <code class="php plain">aria-hidden=</code><code class="php string">"true"</code><code class="php plain">&gt;*&lt;/span&gt;&lt;/label&gt;</code></div><div class="line number6 index5 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;input name=</code><code class="php string">"product_num"</code> <code class="php plain">id=</code><code class="php string">"pid"</code> <code class="php plain">type=</code><code class="php string">"text"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"form-control"</code> <code class="php plain">placeholder=</code><code class="php string">"Enter Product ID"</code> <code class="php plain">value=</code><code class="php string">"&lt;?= isset($aproduct) ? $aproduct['fld_product_num'] : '' ?&gt;"</code> <code class="php plain">required&gt;</code></div><div class="line number7 index6 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"invalid-feedback"</code><code class="php plain">&gt;</code></div><div class="line number8 index7 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">Please enter the Product ID.</code></div><div class="line number9 index8 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number10 index9 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number11 index10 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"col-md-3"</code><code class="php plain">&gt;</code></div><div class="line number12 index11 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;label </code><code class="php keyword">for</code><code class="php plain">=</code><code class="php string">"name"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"form-label"</code><code class="php plain">&gt;Name &lt;span </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"text-danger"</code> <code class="php plain">aria-hidden=</code><code class="php string">"true"</code><code class="php plain">&gt;*&lt;/span&gt;&lt;/label&gt;</code></div><div class="line number13 index12 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;input name=</code><code class="php string">"product_name"</code> <code class="php plain">id=</code><code class="php string">"name"</code> <code class="php plain">type=</code><code class="php string">"text"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"form-control"</code> <code class="php plain">placeholder=</code><code class="php string">"Enter Product Name"</code> <code class="php plain">value=</code><code class="php string">"&lt;?= isset($aproduct) ? $aproduct['fld_product_name'] : '' ?&gt;"</code> <code class="php plain">required&gt;</code></div><div class="line number14 index13 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number15 index14 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"col-md-3"</code><code class="php plain">&gt;</code></div><div class="line number16 index15 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;label </code><code class="php keyword">for</code><code class="php plain">=</code><code class="php string">"price"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"form-label"</code><code class="php plain">&gt;Price &lt;span </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"text-danger"</code> <code class="php plain">aria-hidden=</code><code class="php string">"true"</code><code class="php plain">&gt;*&lt;/span&gt;&lt;/label&gt;</code></div><div class="line number17 index16 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;input name=</code><code class="php string">"product_price"</code> <code class="php plain">id=</code><code class="php string">"price"</code> <code class="php plain">type=</code><code class="php string">"number"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"form-control"</code> <code class="php plain">placeholder=</code><code class="php string">"Enter Price"</code> <code class="php plain">value=</code><code class="php string">"&lt;?= isset($aproduct) ? $aproduct['fld_product_price'] : '' ?&gt;"</code> <code class="php plain">required min=</code><code class="php string">"0"</code> <code class="php plain">step=</code><code class="php string">"0.01"</code><code class="php plain">&gt;</code></div><div class="line number18 index17 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number19 index18 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"col-md-3"</code><code class="php plain">&gt;</code></div><div class="line number20 index19 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;label </code><code class="php keyword">for</code><code class="php plain">=</code><code class="php string">"brand"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"form-label"</code><code class="php plain">&gt;Brand &lt;span </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"text-danger"</code> <code class="php plain">aria-hidden=</code><code class="php string">"true"</code><code class="php plain">&gt;*&lt;/span&gt;&lt;/label&gt;</code></div><div class="line number21 index20 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;?php</code></div><div class="line number22 index21 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$brands</code> <code class="php plain">= [</code><code class="php string">'Cervelo'</code><code class="php plain">, </code><code class="php string">'Geometric'</code><code class="php plain">, </code><code class="php string">'Tecc'</code><code class="php plain">, </code><code class="php string">'Nosh'</code><code class="php plain">];</code></div><div class="line number23 index22 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$selectedBrand</code> <code class="php plain">= </code><code class="php variable">$aproduct</code><code class="php plain">[</code><code class="php string">'fld_product_brand'</code><code class="php plain">] ?? </code><code class="php string">''</code><code class="php plain">;</code></div><div class="line number24 index23 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">?&gt;</code></div><div class="line number25 index24 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;select name=</code><code class="php string">"product_brand"</code> <code class="php plain">id=</code><code class="php string">"brand"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"form-select"</code> <code class="php plain">required&gt;</code></div><div class="line number26 index25 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;option value=</code><code class="php string">""</code><code class="php plain">&gt;Select Brand&lt;/option&gt;</code></div><div class="line number27 index26 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;?php </code><code class="php keyword">foreach</code> <code class="php plain">(</code><code class="php variable">$brands</code> <code class="php keyword">as</code> <code class="php variable">$brand</code><code class="php plain">): ?&gt;</code></div><div class="line number28 index27 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;option value=</code><code class="php string">"&lt;?= htmlspecialchars($brand) ?&gt;"</code> <code class="php plain">&lt;?= </code><code class="php variable">$selectedBrand</code> <code class="php plain">=== </code><code class="php variable">$brand</code> <code class="php plain">? </code><code class="php string">'selected'</code> <code class="php plain">: </code><code class="php string">''</code> <code class="php plain">?&gt;&gt;&lt;?= htmlspecialchars(</code><code class="php variable">$brand</code><code class="php plain">) ?&gt;&lt;/option&gt;</code></div><div class="line number29 index28 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;?php </code><code class="php keyword">endforeach</code><code class="php plain">; ?&gt;</code></div><div class="line number30 index29 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/select&gt;</code></div><div class="line number31 index30 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"invalid-feedback"</code><code class="php plain">&gt;</code></div><div class="line number32 index31 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">Please select a Brand.</code></div><div class="line number33 index32 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number34 index33 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number35 index34 alt2"><code class="php plain">...</code></div></div></td></tr></tbody></table></div></div>
+
+<p><strong>Explanation:</strong></p>
+
+<ul>
+<li>The <code>needs-validation</code> class is added to the form to enable Bootstrap's custom validation styles.</li>
+<li>The <code>novalidate</code> attribute is used to disable the browser's default validation, allowing Bootstrap's validation to take over.</li>
+<li>Each input field has the <code>required</code> attribute to indicate that it must be filled out.</li>
+<li>The <code>invalid-feedback</code> divs provide the messages that will be shown when the fields are not filled correctly.</li>
+</ul>
+
+    <p>Save the <kbd>products.php</kbd> file.</p>
+    <p>Open your browser and navigate to the products page. Try submit the form with and without filling the required fields to see the validation in action. You should see the invalid feedback messages for the fields that are not filled like:</p>
+    <p>
+        <img src="./pt3_files/validation.png" class="img-responsive" style="border: 1px solid black; padding: 2px;">
+    </p>
+
+    <p class="bg-warning" style="padding: 10px;" id="todo-badge">
+        <kbd class="btn-danger">To Do</kbd> Please add the <code>invalid-feedback</code> divs for all required fields. The table below summarises the field, its constraint, and the message to use:
+    </p>
+
+        <table class="table table-bordered">
+          <thead class="table-dark">
+            <tr><th>Field</th><th>Constraint</th><th><code>invalid-feedback</code> message</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Product ID</td><td><code>required</code></td><td>Please enter the product ID.</td></tr>
+            <tr><td>Product Name</td><td><code>required</code></td><td>Please enter the product name.</td></tr>
+            <tr><td>Price</td><td><code>required</code>, <code>min="0"</code></td><td>Please enter a valid price (0 or more).</td></tr>
+            <tr><td>Brand (or your product's field)</td><td><code>required</code> (empty option)</td><td>Please select a brand. (or any appropriate text for your product's field)</td></tr>
+            <tr><td>Condition (or your product's field)</td><td><code>required</code> (empty option)</td><td>Please select a condition. (or any appropriate text for your product's field)</td></tr>
+            <tr><td>Year</td><td><code>required</code>, <code>min="1900"</code>, <code>max="2100"</code></td><td>Please enter a year between 1900 and 2100.</td></tr>
+            <tr><td>Quantity</td><td><code>required</code>, <code>min="0"</code></td><td>Please enter a quantity (0 or more).</td></tr>
+          </tbody>
+        </table>
+    
+        <h4>3.3 Confirm <code>needs-validation</code> and <code>novalidate</code> are on the form</h4>
+        <p>
+        The Products form already has these from PT2:
+        </p>
+<div><div id="highlighter_533767" class="syntaxhighlighter  php"><div class="toolbar"><span><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="php plain">&lt;form action=</code><code class="php string">"&lt;?= BASE_URL ?&gt;productcontroller/&lt;?= isset($aproduct) ? 'update' : 'save' ?&gt;"</code> <code class="php plain">method=</code><code class="php string">"post"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"needs-validation"</code> <code class="php plain">novalidate&gt;</code></div></div></td></tr></tbody></table></div></div>
+        <p>
+        If either attribute is missing, validation will not behave correctly. <code>needs-validation</code> is what the script hooks onto; <code>novalidate</code> suppresses the browser's own bubbles. Check both before moving on.
+        </p>
+
+        <h4>3.4 Test the validation</h4>
+        <p>
+        Open the Products page and click <kbd>Create</kbd> without filling any fields. You should see:
+        </p>
+        <ul>
+          <li>Red borders around every required input.</li>
+          <li>The <code>invalid-feedback</code> messages visible under each invalid field.</li>
+          <li>No page reload — the browser stays on the form.</li>
+        </ul>
+        <p>
+        Then fill all required fields and submit. The form should post to the controller as before, and the new product should appear in the list. If you submit with a valid form and the page reloads with the new row, validation is working.
+        </p>
+
+        <div class="panel panel-primary">
+          <div class="panel-heading">Note</div>
+          <div class="panel-body">
+            Client-side validation is a UX convenience, not a security control. A user can bypass it by disabling JavaScript or by crafting a POST request directly. The model's PDO prepared statements and the database constraints remain the real defence.
+          </div>
+        </div>
+
+        <hr>
+        <h2 id="val2">4. Adding Bootstrap Form Validation to the Rest of Other Forms (Customers, Staffs, Orders, Order Details)</h2>
+
+    <p class="bg-warning" style="padding: 10px;" id="todo-badge">
+        <kbd class="btn-danger">To Do</kbd> Please add the <code>invalid-feedback</code> divs for all required fields in the Customers, Staffs, Orders, and Order Details forms. Use the same pattern as demonstrated for the Products form.
+    </p>
+
+        <hr>
+
+        <h2 id="modal">5. Adding Modal to View Product Image</h2>
+
+        <p><strong>Goal:</strong> When the user clicks the image button in a product row, open a Bootstrap modal showing that product's image.</p>
+
+        <p>
+        In PT2, the image button is a plain <code>&lt;button&gt;</code> with a Bootstrap icon and no behaviour:
+        </p>
+
+<div><div id="highlighter_103581" class="syntaxhighlighter  php"><div class="toolbar"><span><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="php plain">&lt;a href=</code><code class="php string">"&lt;!--?= BASE_URL ?--&gt;images/&lt;!--?= htmlspecialchars($product['fld_product_image'] ?? '') ?--&gt;"</code> <code class="php plain">target=</code><code class="php string">"_blank"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"btn btn-sm btn-info text-white"</code><code class="php plain">&gt;</code></div><div class="line number2 index1 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;i </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"bi bi-image"</code><code class="php plain">&gt;&lt;/i&gt;</code></div><div class="line number3 index2 alt2"><code class="php plain">&lt;/a&gt;</code></div></div></td></tr></tbody></table></div></div>
+
+        <p>
+        A single modal can serve every row if you pass the image filename through a <code>data-*</code> attribute. This is the standard Bootstrap pattern: one modal element at the bottom of the page, many trigger buttons, each supplying its own data.
+        </p>
+
+        <h4>5.1 Add the trigger attributes to the image button</h4>
+        <p>
+        Change the button to carry the image filename (from the database) and the Bootstrap data attributes that open a modal:
+        </p>
+
+<div><div id="highlighter_15514" class="syntaxhighlighter  php"><div class="toolbar"><span><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="php plain">&lt;a href=</code><code class="php string">"#"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"btn btn-sm btn-info text-white"</code></div><div class="line number2 index1 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">data-bs-toggle=</code><code class="php string">"modal"</code></div><div class="line number3 index2 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">data-bs-target=</code><code class="php string">"#imageModal"</code></div><div class="line number4 index3 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">data-image=</code><code class="php string">"&lt;?= htmlspecialchars($product['fld_product_image'] ?? '') ?&gt;"</code></div><div class="line number5 index4 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">data-product=</code><code class="php string">"&lt;?= htmlspecialchars($product['fld_product_num']) ?&gt; - &lt;?= htmlspecialchars($product['fld_product_name']) ?&gt;"</code><code class="php plain">&gt;</code></div><div class="line number6 index5 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;i </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"bi bi-image"</code><code class="php plain">&gt;&lt;/i&gt;</code></div><div class="line number7 index6 alt2"><code class="php plain">&lt;/a&gt;</code></div></div></td></tr></tbody></table></div></div>
+
+        <ul>
+          <li><code>data-bs-toggle="modal"</code> tells Bootstrap's JS that this button opens a modal.</li>
+          <li><code>data-bs-target="#imageModal"</code> points to the modal's ID. The <code>#</code> is required.</li>
+          <li><code>data-image</code> carries the filename from <code>fld_product_image</code>. If the column is <code>NULL</code> or empty, the <code>?? ''</code> makes it an empty string.</li>
+          <li><code>data-product</code> carries a human-readable label for the modal title, so the user knows which product the image belongs to.</li>
+        </ul>
+
+        <h4>5.2 Add the modal markup once, at the bottom of the view</h4>
+        <p>
+        Place this after the closing <code>&lt;/div&gt;</code> of the table card, still inside <kbd>views/products.php</kbd>, before the <code>ob_get_clean()</code> call:
+        </p>
+
+<div><div id="highlighter_109552" class="syntaxhighlighter  php"><div class="toolbar"><span><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"modal fade"</code> <code class="php plain">id=</code><code class="php string">"imageModal"</code> <code class="php plain">tabindex=</code><code class="php string">"-1"</code> <code class="php plain">aria-labelledby=</code><code class="php string">"imageModalLabel"</code> <code class="php plain">aria-hidden=</code><code class="php string">"true"</code><code class="php plain">&gt;</code></div><div class="line number2 index1 alt1"><code class="php spaces">&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"modal-dialog modal-dialog-centered modal-lg"</code><code class="php plain">&gt;</code></div><div class="line number3 index2 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"modal-content"</code><code class="php plain">&gt;</code></div><div class="line number4 index3 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"modal-header"</code><code class="php plain">&gt;</code></div><div class="line number5 index4 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;h5 </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"modal-title"</code> <code class="php plain">id=</code><code class="php string">"imageModalLabel"</code><code class="php plain">&gt;Product Image&lt;/h5&gt;</code></div><div class="line number6 index5 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;button type=</code><code class="php string">"button"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"btn-close"</code> <code class="php plain">data-bs-dismiss=</code><code class="php string">"modal"</code> <code class="php plain">aria-label=</code><code class="php string">"Close"</code><code class="php plain">&gt;&lt;/button&gt;</code></div><div class="line number7 index6 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number8 index7 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"modal-body text-center"</code><code class="php plain">&gt;</code></div><div class="line number9 index8 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;img id=</code><code class="php string">"modalImage"</code> <code class="php plain">src=</code><code class="php string">""</code> <code class="php plain">alt=</code><code class="php string">"Product image"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"img-fluid rounded"</code> <code class="php plain">style=</code><code class="php string">"max-height: 70vh;"</code><code class="php plain">&gt;</code></div><div class="line number10 index9 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;p id=</code><code class="php string">"modalNoImage"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"text-muted d-none mt-3"</code><code class="php plain">&gt;No image available </code><code class="php keyword">for</code> <code class="php plain">this product.&lt;/p&gt;</code></div><div class="line number11 index10 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number12 index11 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"modal-footer"</code><code class="php plain">&gt;</code></div><div class="line number13 index12 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;button type=</code><code class="php string">"button"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"btn btn-secondary"</code> <code class="php plain">data-bs-dismiss=</code><code class="php string">"modal"</code><code class="php plain">&gt;Close&lt;/button&gt;</code></div><div class="line number14 index13 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number15 index14 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number16 index15 alt1"><code class="php spaces">&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number17 index16 alt2"><code class="php plain">&lt;/div&gt;</code></div></div></td></tr></tbody></table></div></div>
+
+        <p>
+        <strong>Key parts of the modal markup:</strong>
+        </p>
+        <ul>
+          <li><code>id="imageModal"</code> must match the <code>data-bs-target</code> used by the trigger buttons.</li>
+          <li><code>modal-dialog-centered</code> vertically centres the dialog; <code>modal-lg</code> makes it wide enough for a product photo.</li>
+          <li><code>tabindex="-1"</code> is required for proper keyboard focus handling; Bootstrap's JS uses it.</li>
+          <li><code>aria-labelledby="imageModalLabel"</code> and <code>aria-hidden="true"</code> are accessibility attributes. They are part of the standard Bootstrap modal markup; keep them.</li>
+          <li>The <code>&lt;img id="modalImage"&gt;</code> starts with an empty <code>src</code>. The JavaScript will fill it in before showing the modal.</li>
+          <li>The <code>&lt;p id="modalNoImage"&gt;</code> is hidden by default (<code>d-none</code>) and is shown instead of the image when the product has no image file.</li>
+        </ul>
+
+        <h4>5.3 Fill the modal content from the clicked button</h4>
+        <p>
+        Bootstrap's <code>show.bs.modal</code> event fires just before the modal opens. The <code>relatedTarget</code> property of the event is the element that triggered the modal — in this case, the image button. Read its data attributes there and write them into the modal.
+        </p>
+        <p>
+        Add this script at the bottom of <kbd>views/products.php</kbd>, after the modal markup and before <code>ob_get_clean()</code>. It must run <em>after</em> the modal element exists in the DOM.
+        </p>
+
+<div><div id="highlighter_300817" class="syntaxhighlighter  php"><div class="toolbar"><span><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1">14</div><div class="line number15 index14 alt2">15</div><div class="line number16 index15 alt1">16</div><div class="line number17 index16 alt2">17</div><div class="line number18 index17 alt1">18</div><div class="line number19 index18 alt2">19</div><div class="line number20 index19 alt1">20</div><div class="line number21 index20 alt2">21</div><div class="line number22 index21 alt1">22</div><div class="line number23 index22 alt2">23</div><div class="line number24 index23 alt1">24</div><div class="line number25 index24 alt2">25</div><div class="line number26 index25 alt1">26</div><div class="line number27 index26 alt2">27</div><div class="line number28 index27 alt1">28</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="php plain">&lt;script&gt;</code></div><div class="line number2 index1 alt1"><code class="php plain">document.addEventListener(</code><code class="php string">'DOMContentLoaded'</code><code class="php plain">, </code><code class="php keyword">function</code> <code class="php plain">() {</code></div><div class="line number3 index2 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">const</code> <code class="php plain">imageModal = document.getElementById(</code><code class="php string">'imageModal'</code><code class="php plain">);</code></div><div class="line number4 index3 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">if</code> <code class="php plain">(!imageModal) </code><code class="php keyword">return</code><code class="php plain">;</code></div><div class="line number5 index4 alt2">&nbsp;</div><div class="line number6 index5 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">imageModal.addEventListener(</code><code class="php string">'show.bs.modal'</code><code class="php plain">, </code><code class="php keyword">function</code> <code class="php plain">(event) {</code></div><div class="line number7 index6 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">const</code> <code class="php plain">button = event.relatedTarget;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </code><code class="php comments">// the button that opened the modal</code></div><div class="line number8 index7 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">const</code> <code class="php plain">imageFile = button.getAttribute(</code><code class="php string">'data-image'</code><code class="php plain">);</code></div><div class="line number9 index8 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">const</code> <code class="php plain">productLabel = button.getAttribute(</code><code class="php string">'data-product'</code><code class="php plain">);</code></div><div class="line number10 index9 alt1">&nbsp;</div><div class="line number11 index10 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">const</code> <code class="php plain">modalImage = document.getElementById(</code><code class="php string">'modalImage'</code><code class="php plain">);</code></div><div class="line number12 index11 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">const</code> <code class="php plain">modalNoImage = document.getElementById(</code><code class="php string">'modalNoImage'</code><code class="php plain">);</code></div><div class="line number13 index12 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">const</code> <code class="php plain">modalTitle = document.getElementById(</code><code class="php string">'imageModalLabel'</code><code class="php plain">);</code></div><div class="line number14 index13 alt1">&nbsp;</div><div class="line number15 index14 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">modalTitle.textContent = productLabel || </code><code class="php string">'Product Image'</code><code class="php plain">;</code></div><div class="line number16 index15 alt1">&nbsp;</div><div class="line number17 index16 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">if</code> <code class="php plain">(imageFile &amp;&amp; imageFile.trim() !== </code><code class="php string">''</code><code class="php plain">) {</code></div><div class="line number18 index17 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">modalImage.src = </code><code class="php string">'&lt;?= BASE_URL ?&gt;images/'</code> <code class="php plain">+ imageFile;</code></div><div class="line number19 index18 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">modalImage.classList.remove(</code><code class="php string">'d-none'</code><code class="php plain">);</code></div><div class="line number20 index19 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">modalNoImage.classList.add(</code><code class="php string">'d-none'</code><code class="php plain">);</code></div><div class="line number21 index20 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">} </code><code class="php keyword">else</code> <code class="php plain">{</code></div><div class="line number22 index21 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">modalImage.src = </code><code class="php string">''</code><code class="php plain">;</code></div><div class="line number23 index22 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">modalImage.classList.add(</code><code class="php string">'d-none'</code><code class="php plain">);</code></div><div class="line number24 index23 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">modalNoImage.classList.remove(</code><code class="php string">'d-none'</code><code class="php plain">);</code></div><div class="line number25 index24 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}</code></div><div class="line number26 index25 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">});</code></div><div class="line number27 index26 alt2"><code class="php plain">});</code></div><div class="line number28 index27 alt1"><code class="php plain">&lt;/script&gt;</code></div></div></td></tr></tbody></table></div></div>
+
+        <ul>
+          <li><code>event.relatedTarget</code> is the trigger button. This is the standard Bootstrap 5 way to get the element that caused the modal to open.</li>
+          <li><code>button.getAttribute('data-image')</code> reads the filename that was placed on the button in Step 1.</li>
+          <li><code>'&lt;?= BASE_URL ?&gt;images/' + imageFile</code> builds the full URL. It assumes your product images live in the <kbd>pt2/images/</kbd> folder, which is where PT2's <code>images</code> directory sits. If your images are somewhere else, adjust the path here.</li>
+          <li>If the filename is empty, the code hides the <code>&lt;img&gt;</code> and shows the "No image available" paragraph instead. This handles the case where <code>fld_product_image</code> is <code>NULL</code> or empty.</li>
+          <li><code>modalTitle.textContent = ...</code> sets the title to the product ID and name, or to "Product Image" if the label is missing.</li>
+        </ul>
+
+        <h4>5.4 Test the modal</h4>
+        <p>
+        Open the Products page and click the image button on any product that has an image file (e.g. <kbd>P001</kbd> with <code>p001.png</code>). You should see:
+        </p>
+        <ul>
+          <li>A large modal open with the product image centred inside it.</li>
+          <li>The modal title showing the product ID and name.</li>
+          <li>A "Close" button and an "×" in the header that both dismiss the modal.</li>
+          <li>Clicking the grey backdrop also closes the modal.</li>
+        </ul>
+        <p>
+        Then click the image button on a product with no image file. The modal should open with the "No image available for this product." message instead of a broken image icon.
+        </p>
+        <p>
+        This is what the modal looks like when there is an image available:
+        </p>
+        <p>
+          <img src="./pt3_files/image.png" class="img-responsive" style="border: 1px solid black; padding: 2px;">
+        </p>
+
+        <hr>
+
+        <h2 id="toasts">6. Adding Bootstrap Toasts</h2>
+
+        <p><strong>Goal:</strong> Show a small, auto-dismissing notification after a create, update, or delete action, so the user gets confirmation that the backend action succeeded.</p>
+
+        <h4>6.1 Understand the two halves of a toast</h4>
+        <p>
+        A Bootstrap toast has two parts:
+        </p>
+        <ul>
+          <li>A <strong>container</strong> fixed to a corner of the screen (usually bottom-right or top-right). This is a <code>toast-container</code> div. It persists on the page; the toasts themselves are inserted into it.</li>
+          <li>The <strong>toast</strong> element itself, with <code>toast</code> class, a header, a body, and a close button. Bootstrap's JS creates the <code>Toast</code> object and calls <code>.show()</code> on it.</li>
+        </ul>
+        <p>
+        For PT3, the simplest reliable pattern is to render the toast markup in PHP, put it in the container, and let a small script call <code>.show()</code> on page load. The message comes from a session flash variable that the controller sets after each write action.
+        </p>
+
+        <h4>6.2 Add a flash-message helper function to the controller</h4>
+        <p>
+        Update <kbd>controllers/productcontroller.php</kbd>. Add a private helper function <code>flash()</code> that writes a message into the session, and call it from <code>save()</code>, <code>update()</code>, and <code>delete()</code>. The helper takes a message and a Bootstrap colour context (<code>success</code>, <code>danger</code>, <code>warning</code>, etc.).
+        </p>
+        <p>
+        Then, update the PT2 <code>save()</code>, <code>update()</code>, and <code>delete()</code> methods with these versions. The rest of the controller stays the same.
+        </p>
+
+<div><div id="highlighter_232528" class="syntaxhighlighter  php"><div class="toolbar"><span><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1 highlighted">8</div><div class="line number9 index8 alt2 highlighted">9</div><div class="line number10 index9 alt1 highlighted">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div><div class="line number14 index13 alt1 highlighted">14</div><div class="line number15 index14 alt2 highlighted">15</div><div class="line number16 index15 alt1 highlighted">16</div><div class="line number17 index16 alt2 highlighted">17</div><div class="line number18 index17 alt1 highlighted">18</div><div class="line number19 index18 alt2 highlighted">19</div><div class="line number20 index19 alt1">20</div><div class="line number21 index20 alt2">21</div><div class="line number22 index21 alt1">22</div><div class="line number23 index22 alt2">23</div><div class="line number24 index23 alt1">24</div><div class="line number25 index24 alt2 highlighted">25</div><div class="line number26 index25 alt1 highlighted">26</div><div class="line number27 index26 alt2">27</div><div class="line number28 index27 alt1">28</div><div class="line number29 index28 alt2">29</div><div class="line number30 index29 alt1">30</div><div class="line number31 index30 alt2">31</div><div class="line number32 index31 alt1">32</div><div class="line number33 index32 alt2">33</div><div class="line number34 index33 alt1">34</div><div class="line number35 index34 alt2">35</div><div class="line number36 index35 alt1">36</div><div class="line number37 index36 alt2 highlighted">37</div><div class="line number38 index37 alt1">38</div><div class="line number39 index38 alt2">39</div><div class="line number40 index39 alt1">40</div><div class="line number41 index40 alt2">41</div><div class="line number42 index41 alt1">42</div><div class="line number43 index42 alt2">43</div><div class="line number44 index43 alt1">44</div><div class="line number45 index44 alt2">45</div><div class="line number46 index45 alt1">46</div><div class="line number47 index46 alt2">47</div><div class="line number48 index47 alt1">48</div><div class="line number49 index48 alt2">49</div><div class="line number50 index49 alt1">50</div><div class="line number51 index50 alt2">51</div><div class="line number52 index51 alt1">52</div><div class="line number53 index52 alt2">53</div><div class="line number54 index53 alt1">54</div><div class="line number55 index54 alt2 highlighted">55</div><div class="line number56 index55 alt1">56</div><div class="line number57 index56 alt2">57</div><div class="line number58 index57 alt1">58</div><div class="line number59 index58 alt2">59</div><div class="line number60 index59 alt1">60</div><div class="line number61 index60 alt2">61</div><div class="line number62 index61 alt1">62</div><div class="line number63 index62 alt2">63</div><div class="line number64 index63 alt1">64</div><div class="line number65 index64 alt2 highlighted">65</div><div class="line number66 index65 alt1">66</div><div class="line number67 index66 alt2">67</div><div class="line number68 index67 alt1">68</div><div class="line number69 index68 alt2">69</div><div class="line number70 index69 alt1">70</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="php plain">&lt;?php</code></div><div class="line number2 index1 alt1">&nbsp;</div><div class="line number3 index2 alt2"><code class="php keyword">class</code> <code class="php plain">ProductController </code><code class="php keyword">extends</code> <code class="php plain">Controller {</code></div><div class="line number4 index3 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">private</code> <code class="php variable">$model</code><code class="php plain">;</code></div><div class="line number5 index4 alt2">&nbsp;</div><div class="line number6 index5 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">public</code> <code class="php keyword">function</code> <code class="php plain">__construct() {</code></div><div class="line number7 index6 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$this</code><code class="php plain">-&gt;model = </code><code class="php variable">$this</code><code class="php plain">-&gt;model(</code><code class="php string">"productmodel"</code><code class="php plain">);</code></div><div class="line number8 index7 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">if</code> <code class="php plain">(session_status() === PHP_SESSION_NONE) {</code></div><div class="line number9 index8 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">session_start();</code></div><div class="line number10 index9 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}</code></div><div class="line number11 index10 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}</code></div><div class="line number12 index11 alt1">&nbsp;</div><div class="line number13 index12 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php comments">// Set a one-shot flash message for the next page load</code></div><div class="line number14 index13 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">private</code> <code class="php keyword">function</code> <code class="php plain">flash(</code><code class="php variable">$message</code><code class="php plain">, </code><code class="php variable">$context</code> <code class="php plain">= </code><code class="php string">'success'</code><code class="php plain">) {</code></div><div class="line number15 index14 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$_SESSION</code><code class="php plain">[</code><code class="php string">'flash'</code><code class="php plain">] = [</code></div><div class="line number16 index15 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php string">'message'</code> <code class="php plain">=&gt; </code><code class="php variable">$message</code><code class="php plain">,</code></div><div class="line number17 index16 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php string">'context'</code> <code class="php plain">=&gt; </code><code class="php variable">$context</code></div><div class="line number18 index17 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">];</code></div><div class="line number19 index18 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}</code></div><div class="line number20 index19 alt1">&nbsp;</div><div class="line number21 index20 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">public</code> <code class="php keyword">function</code> <code class="php plain">index() {</code></div><div class="line number22 index21 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$records</code> <code class="php plain">= </code><code class="php variable">$this</code><code class="php plain">-&gt;model-&gt;readAll();</code></div><div class="line number23 index22 alt2">&nbsp;</div><div class="line number24 index23 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php comments">// Pull and clear the flash message, if any</code></div><div class="line number25 index24 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$flash</code> <code class="php plain">= </code><code class="php variable">$_SESSION</code><code class="php plain">[</code><code class="php string">'flash'</code><code class="php plain">] ?? null;</code></div><div class="line number26 index25 alt1 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">unset(</code><code class="php variable">$_SESSION</code><code class="php plain">[</code><code class="php string">'flash'</code><code class="php plain">]);</code></div><div class="line number27 index26 alt2">&nbsp;</div><div class="line number28 index27 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$this</code><code class="php plain">-&gt;view(</code><code class="php string">"products"</code><code class="php plain">, [</code></div><div class="line number29 index28 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php string">"products"</code> <code class="php plain">=&gt; </code><code class="php variable">$records</code><code class="php plain">,</code></div><div class="line number30 index29 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php string">"flash"</code> <code class="php plain">=&gt; </code><code class="php variable">$flash</code></div><div class="line number31 index30 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">]);</code></div><div class="line number32 index31 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}</code></div><div class="line number33 index32 alt2">&nbsp;</div><div class="line number34 index33 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">public</code> <code class="php keyword">function</code> <code class="php plain">save() {</code></div><div class="line number35 index34 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$data</code> <code class="php plain">= </code><code class="php variable">$_POST</code><code class="php plain">;</code></div><div class="line number36 index35 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$this</code><code class="php plain">-&gt;model-&gt;create(</code><code class="php variable">$data</code><code class="php plain">);</code></div><div class="line number37 index36 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$this</code><code class="php plain">-&gt;flash(</code><code class="php string">'Product created successfully.'</code><code class="php plain">, </code><code class="php string">'success'</code><code class="php plain">);</code></div><div class="line number38 index37 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$this</code><code class="php plain">-&gt;index();</code></div><div class="line number39 index38 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}</code></div><div class="line number40 index39 alt1">&nbsp;</div><div class="line number41 index40 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">public</code> <code class="php keyword">function</code> <code class="php plain">edit(</code><code class="php variable">$id</code><code class="php plain">) {</code></div><div class="line number42 index41 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$aproduct</code> <code class="php plain">= </code><code class="php variable">$this</code><code class="php plain">-&gt;model-&gt;readById(</code><code class="php variable">$id</code><code class="php plain">);</code></div><div class="line number43 index42 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">if</code> <code class="php plain">(!</code><code class="php variable">$aproduct</code><code class="php plain">) {</code></div><div class="line number44 index43 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php functions">exit</code><code class="php plain">;</code></div><div class="line number45 index44 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}</code></div><div class="line number46 index45 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$this</code><code class="php plain">-&gt;view(</code><code class="php string">"products"</code><code class="php plain">, [</code></div><div class="line number47 index46 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php string">"aproduct"</code> <code class="php plain">=&gt; </code><code class="php variable">$aproduct</code><code class="php plain">,</code></div><div class="line number48 index47 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php string">"products"</code> <code class="php plain">=&gt; </code><code class="php variable">$this</code><code class="php plain">-&gt;model-&gt;readAll()</code></div><div class="line number49 index48 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">]);</code></div><div class="line number50 index49 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}</code></div><div class="line number51 index50 alt2">&nbsp;</div><div class="line number52 index51 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">public</code> <code class="php keyword">function</code> <code class="php plain">update() {</code></div><div class="line number53 index52 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$data</code> <code class="php plain">= </code><code class="php variable">$_POST</code><code class="php plain">;</code></div><div class="line number54 index53 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$this</code><code class="php plain">-&gt;model-&gt;update(</code><code class="php variable">$data</code><code class="php plain">);</code></div><div class="line number55 index54 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$this</code><code class="php plain">-&gt;flash(</code><code class="php string">'Product updated successfully.'</code><code class="php plain">, </code><code class="php string">'success'</code><code class="php plain">);</code></div><div class="line number56 index55 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$this</code><code class="php plain">-&gt;index();</code></div><div class="line number57 index56 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}</code></div><div class="line number58 index57 alt1">&nbsp;</div><div class="line number59 index58 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">public</code> <code class="php keyword">function</code> <code class="php functions">delete</code><code class="php plain">(</code><code class="php variable">$id</code><code class="php plain">) {</code></div><div class="line number60 index59 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$aproduct</code> <code class="php plain">= </code><code class="php variable">$this</code><code class="php plain">-&gt;model-&gt;readById(</code><code class="php variable">$id</code><code class="php plain">);</code></div><div class="line number61 index60 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">if</code> <code class="php plain">(!</code><code class="php variable">$aproduct</code><code class="php plain">) {</code></div><div class="line number62 index61 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php functions">exit</code><code class="php plain">;</code></div><div class="line number63 index62 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}</code></div><div class="line number64 index63 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$this</code><code class="php plain">-&gt;model-&gt;</code><code class="php functions">delete</code><code class="php plain">(</code><code class="php variable">$id</code><code class="php plain">);</code></div><div class="line number65 index64 alt2 highlighted"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$this</code><code class="php plain">-&gt;flash(</code><code class="php string">'Product deleted successfully.'</code><code class="php plain">, </code><code class="php string">'danger'</code><code class="php plain">);</code></div><div class="line number66 index65 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php variable">$this</code><code class="php plain">-&gt;index();</code></div><div class="line number67 index66 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}</code></div><div class="line number68 index67 alt1"><code class="php plain">}</code></div><div class="line number69 index68 alt2">&nbsp;</div><div class="line number70 index69 alt1"><code class="php plain">?&gt;</code></div></div></td></tr></tbody></table></div></div>
+
+        <p>
+        <strong>What changed and why:</strong>
+        </p>
+        <ul>
+          <li>The constructor now starts the session if one is not already active. The flash message needs <code>$_SESSION</code>.</li>
+          <li><code>flash($message, $context)</code> stores an associative array in the session. It does not render anything; it only prepares data for the next request.</li>
+          <li><code>index()</code> reads the flash message, deletes it from the session (<code>unset</code>), and passes it to the view as <code>$flash</code>. This is why it is called a <em>flash</em>: it lives for exactly one page load. If the user refreshes the page after the toast has been shown, the message does not reappear.</li>
+          <li><code>save()</code>, <code>update()</code>, and <code>delete()</code> each call <code>flash()</code> before calling <code>index()</code>. The toast context is <code>success</code> for create/update and <code>danger</code> for delete, which gives the delete toast a different colour so it stands out.</li>
+        </ul>
+
+        <h4>6.3 Render the toast container and the toast in the view</h4>
+        <p>
+        Add this block near the end of <kbd>views/products.php</kbd>, before <code>ob_get_clean()</code>. It renders the fixed container and, if <code>$flash</code> is set, a toast element inside it.
+        </p>
+
+<div><div id="highlighter_12062" class="syntaxhighlighter  php"><div class="toolbar"><span><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div><div class="line number13 index12 alt2">13</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="php plain">&lt;?php </code><code class="php keyword">if</code> <code class="php plain">(!</code><code class="php functions">empty</code><code class="php plain">(</code><code class="php variable">$flash</code><code class="php plain">)): ?&gt;</code></div><div class="line number2 index1 alt1"><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"toast-container position-fixed bottom-0 end-0 p-3"</code><code class="php plain">&gt;</code></div><div class="line number3 index2 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div id=</code><code class="php string">"productToast"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"toast align-items-center text-bg-&lt;?= htmlspecialchars($flash['context']) ?&gt; border-0"</code> <code class="php plain">role=</code><code class="php string">"alert"</code> <code class="php plain">aria-live=</code><code class="php string">"assertive"</code> <code class="php plain">aria-atomic=</code><code class="php string">"true"</code><code class="php plain">&gt;</code></div><div class="line number4 index3 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"d-flex"</code><code class="php plain">&gt;</code></div><div class="line number5 index4 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;div </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"toast-body"</code><code class="php plain">&gt;</code></div><div class="line number6 index5 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;i </code><code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"bi bi-check-circle-fill me-2"</code><code class="php plain">&gt;&lt;/i&gt;</code></div><div class="line number7 index6 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;?= htmlspecialchars(</code><code class="php variable">$flash</code><code class="php plain">[</code><code class="php string">'message'</code><code class="php plain">]) ?&gt;</code></div><div class="line number8 index7 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number9 index8 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;button type=</code><code class="php string">"button"</code> <code class="php keyword">class</code><code class="php plain">=</code><code class="php string">"btn-close btn-close-white me-2 m-auto"</code> <code class="php plain">data-bs-dismiss=</code><code class="php string">"toast"</code> <code class="php plain">aria-label=</code><code class="php string">"Close"</code><code class="php plain">&gt;&lt;/button&gt;</code></div><div class="line number10 index9 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number11 index10 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">&lt;/div&gt;</code></div><div class="line number12 index11 alt1"><code class="php plain">&lt;/div&gt;</code></div><div class="line number13 index12 alt2"><code class="php plain">&lt;?php </code><code class="php keyword">endif</code><code class="php plain">; ?&gt;</code></div></div></td></tr></tbody></table></div></div>
+
+        <p>
+        <strong>What each part does:</strong>
+        </p>
+        <ul>
+          <li><code>toast-container position-fixed bottom-0 end-0 p-3</code> pins the container to the bottom-right of the viewport with a small padding.</li>
+          <li><code>text-bg-&lt;?= htmlspecialchars($flash['context']) ?&gt;</code> produces <code>text-bg-success</code> or <code>text-bg-danger</code> depending on the context passed by the controller. That is a Bootstrap 5.3 utility class that sets both background and text colour with adequate contrast.</li>
+          <li><code>role="alert" aria-live="assertive"</code> makes screen readers announce the toast. Keep these attributes.</li>
+          <li>The inner <code>d-flex</code> layout places the message and the close button side by side.</li>
+          <li><code>data-bs-dismiss="toast"</code> on the close button is what makes the × actually hide the toast, via Bootstrap's JS.</li>
+          <li>The outer <code>if (!empty($flash))</code> means the container is not rendered at all when there is no message. That keeps the DOM clean on normal page loads.</li>
+        </ul>
+
+        <h4>6.4 Show the toast on page load</h4>
+        <p>
+        Add this script at the bottom of <kbd>views/products.php</kbd>, after the toast markup and after the modal script from the previous section:
+        </p>
+
+<div><div id="highlighter_183868" class="syntaxhighlighter  php"><div class="toolbar"><span><a href="http://lrgs.ftsm.ukm.my/project/pt3.html#" class="toolbar_item command_help help">?</a></span></div><table border="0" cellpadding="0" cellspacing="0"><tbody><tr><td class="gutter"><div class="line number1 index0 alt2">1</div><div class="line number2 index1 alt1">2</div><div class="line number3 index2 alt2">3</div><div class="line number4 index3 alt1">4</div><div class="line number5 index4 alt2">5</div><div class="line number6 index5 alt1">6</div><div class="line number7 index6 alt2">7</div><div class="line number8 index7 alt1">8</div><div class="line number9 index8 alt2">9</div><div class="line number10 index9 alt1">10</div><div class="line number11 index10 alt2">11</div><div class="line number12 index11 alt1">12</div></td><td class="code"><div class="container"><div class="line number1 index0 alt2"><code class="php plain">&lt;script&gt;</code></div><div class="line number2 index1 alt1"><code class="php plain">document.addEventListener(</code><code class="php string">'DOMContentLoaded'</code><code class="php plain">, </code><code class="php keyword">function</code> <code class="php plain">() {</code></div><div class="line number3 index2 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">const</code> <code class="php plain">toastEl = document.getElementById(</code><code class="php string">'productToast'</code><code class="php plain">);</code></div><div class="line number4 index3 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">if</code> <code class="php plain">(toastEl) {</code></div><div class="line number5 index4 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php keyword">const</code> <code class="php plain">toast = </code><code class="php keyword">new</code> <code class="php plain">bootstrap.Toast(toastEl, {</code></div><div class="line number6 index5 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">autohide: true,</code></div><div class="line number7 index6 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">delay: 4000</code></div><div class="line number8 index7 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">});</code></div><div class="line number9 index8 alt2"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">toast.show();</code></div><div class="line number10 index9 alt1"><code class="php spaces">&nbsp;&nbsp;&nbsp;&nbsp;</code><code class="php plain">}</code></div><div class="line number11 index10 alt2"><code class="php plain">});</code></div><div class="line number12 index11 alt1"><code class="php plain">&lt;/script&gt;</code></div></div></td></tr></tbody></table></div></div>
+
+        <ul>
+          <li><code>document.getElementById('productToast')</code> finds the toast element rendered in Step 3. If there is no flash message, the element does not exist, and the <code>if (toastEl)</code> guard prevents an error.</li>
+          <li><code>new bootstrap.Toast(toastEl, { autohide: true, delay: 4000 })</code> creates a Toast object. <code>autohide: true</code> makes it disappear on its own after <code>delay</code> milliseconds (4 seconds here). Without <code>autohide</code>, the toast stays until the user closes it.</li>
+          <li><code>toast.show()</code> actually displays it. This runs on every page load where a toast element exists — that is, exactly on the page load that follows a create, update, or delete.</li>
+        </ul>
+
+        <h4>6.5 Test the toasts</h4>
+        <p>
+        Go to the Products page and create a new product. After the form posts and the list re-renders, a green toast should appear at the bottom-right saying "Product created successfully." It should disappear on its own after 4 seconds, or immediately when you click the ×.
+        </p>
+        <p>
+        Then edit a product and update it. A green "Product updated successfully." toast should appear.
+        </p>
+        <p>
+        Then delete a product. A red toast saying "Product deleted successfully." should appear.
+        </p>
+        <p>
+        Finally, refresh the page manually. No toast should appear, because the flash message was cleared on the previous request. That is the correct behaviour.
+        </p>
+        <p>
+            This is what the toast looks like when it appears on the page after updating a product. It will show a red background for deletion and a green background for creation or update.
+        </p>
+        <p>
+          <img src="./pt3_files/toast.png" class="img-responsive" style="border: 1px solid black; padding: 2px;">
+        </p>
+
+        <hr>
+
+        <h2 id="toast2">7. Adding Bootstrap Toasts to the Rest of Other Forms (Customers, Staffs, Orders, Order Details)</h2>
+
+    <p class="bg-warning" style="padding: 10px;" id="todo-badge">
+        <kbd class="btn-danger">To Do</kbd> Please add the Toasts for all the Customers, Staffs, Orders, and Order Details. Use the same pattern as demonstrated for Toasting the Products.
+    </p>
+
+        <hr>
+
+        <h2 id="checklist">8. Checklist of To Do Tasks</h2>
+<p>
+          This is to remind you of the tasks that you need to complete for this project tutorial. Please make sure that you have finished all the tasks before it being considered complete.
+        </p>
+
+    <p class="bg-warning" style="padding: 10px;" id="todo-badge">
+        <kbd class="btn-danger">To Do 3.2</kbd> Please add the <code>invalid-feedback</code> divs for all required fields. The table below summarises the field, its constraint, and the message to use:
+    </p>
+    <p class="bg-warning" style="padding: 10px;" id="todo-badge">
+        <kbd class="btn-danger">To Do 4.0</kbd> Please add the <code>invalid-feedback</code> divs for all required fields in the Customers, Staffs, Orders, and Order Details forms. Use the same pattern as demonstrated for the Products form.
+    </p>
+    <p class="bg-warning" style="padding: 10px;" id="todo-badge">
+        <kbd class="btn-danger">To Do 7.0</kbd> Please add the Toasts for all the Customers, Staffs, Orders, and Order Details. Use the same pattern as demonstrated for Toasting the Products.
+    </p>
+        <p>
+          Please keep the layout and design as it is which is using the Bootstrap 5 UI. You can change the color scheme, but please keep the layout and design as it is. <kbd>Do not add customised CSS</kbd> in the project as it will change the layout and design of the project that will referred in the enhancement. By sticking to the the same layout and design, it can be sured that you are not using any AI tools to generate the codes. 
+        </p>
+<p>
+        This is the end of the Project Tutorial 3, <kbd>PT3</kbd>. You can try the  <a href="http://lrgs.ftsm.ukm.my/pt3">finished project</a> to see how it works. But its functionalities are disabled to avoid any changes to the server. Please make sure that you:
+        </p><ul>
+            <li>Use your own products in this project, not the Bycycle example products.</li>
+            <li>Upload your <kbd>pt3</kbd> folder into the <kbd>LRGS Server</kbd>. The URL to access your work directly should be like <kbd>http://lrgs.ftsm.ukm.my/users/your_matric/pt3</kbd>. It will automatically load the <kbd>home.php</kbd> file.</li>
+          <li>Create a link, <kbd>Project Tutorial 3</kbd>, in your <kbd>Landing Page</kbd> to link your MyPage to the <kbd>pt3</kbd> in the server</li>
+        </ul>
+        <p></p>
+        <p>
+          Due: Friday, 1 January 2027, 2359.
+        </p>
+        <p>
+          All the best!
+        </p>
+
+      </div><!--/right-->
+     </div><!--/row-->
+    </div><!--/container-->
+
+
+
+```</body></html>
