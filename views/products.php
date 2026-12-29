@@ -161,6 +161,7 @@ ob_start();
                 <thead class="table-dark">
                     <tr>
                         <th>Product ID</th>
+                        <th>Image</th>
                         <th>Name</th>
                         <th>Price</th>
                         <th>Brand</th>
@@ -172,6 +173,13 @@ ob_start();
                         <?php foreach ($products as $product): ?>
                             <tr>
                                 <td><?php echo htmlspecialchars($product['fld_product_num']); ?></td>
+                                <td>
+                                    <?php if (!empty($product['fld_product_image'])): ?>
+                                        <img src="<?= BASE_URL ?>images/<?= htmlspecialchars($product['fld_product_image']) ?>" alt="product image" class="img-thumbnail" style="height: 60px; width: 60px; object-fit: cover;">
+                                    <?php else: ?>
+                                        <span class="text-muted">No image</span>
+                                    <?php endif; ?>
+                                </td>
                                 <td><?php echo htmlspecialchars($product['fld_product_name']); ?></td>
                                 <td>$<?php echo number_format((float)$product['fld_product_price'], 2); ?></td>
                                 <td><?php echo htmlspecialchars($product['fld_product_brand']); ?></td>
@@ -194,7 +202,7 @@ ob_start();
                         <?php endforeach; ?>
                     <?php else: ?>
                         <tr>
-                            <td colspan="5" class="text-center">No products found</td>
+                            <td colspan="6" class="text-center">No products found</td>
                         </tr>
                     <?php endif; ?>
                 </tbody>
