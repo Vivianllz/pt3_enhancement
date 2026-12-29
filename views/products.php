@@ -27,7 +27,7 @@ ob_start();
          
         <hr>
  
-        <form action="<?= BASE_URL ?>productcontroller/<?= isset($aproduct) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+        <form action="<?= BASE_URL ?>productcontroller/<?= isset($aproduct) ? 'update' : 'save' ?>" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
             <?php if (isset($aproduct)): ?>
             <input type="hidden" name="original_product_num" value="<?php echo htmlspecialchars($aproduct['fld_product_num']); ?>">
             <?php endif; ?>
@@ -113,10 +113,16 @@ ob_start();
                 </div>
                 <div class="col-md-3">
                     <label for="product_image" class="form-label">Image</label>
-                    <input name="product_image" id="product_image" type="text" class="form-control" placeholder="Enter image filename" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_image'] ?? '') : ''; ?>" required>
+                    <input name="product_image" id="product_image" type="file" class="form-control" accept="image/*">
                     <div class="invalid-feedback">
-                        Please enter the Image Filename.
+                        Please choose an image file.
                     </div>
+                    <?php if (isset($aproduct) && !empty($aproduct['fld_product_image'])): ?>
+                        <div class="mt-2">
+                            <img src="<?= BASE_URL ?>images/<?= htmlspecialchars($aproduct['fld_product_image']) ?>" alt="current image" class="img-thumbnail" style="max-height: 80px;">
+                            <small class="text-muted d-block">Leave empty to keep this image.</small>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
              
